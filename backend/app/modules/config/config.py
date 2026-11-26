@@ -2,13 +2,13 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class ConfigSettings(BaseSettings):
-    db_host: str
-    db_port: str
-    db_name: str
-    db_password: str
-    db_user: str
-    debug: bool
-    model_config = SettingsConfigDict(env_file="deploy/.env")
+    db_host: str = "127.0.0.1"
+    db_port: str = "5432"
+    db_name: str = "students_api_db"
+    db_password: str = "password"
+    db_user: str = "postgres"
+    debug: bool = True
+    model_config = SettingsConfigDict(env_file=("deploy/.env", ".env"), extra="ignore")
 
     def urlconfig(self) -> str:
         db_url = (

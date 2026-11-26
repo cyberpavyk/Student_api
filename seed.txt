@@ -1,0 +1,303 @@
+# """
+# Наполнение БД тестовыми данными.
+
+# Положить в: src/seed.py
+# Запуск (из папки src/):   python seed.py
+# В Docker:                 docker compose run --rm app python seed.py
+
+# Сессия здесь СВОЯ (AsyncSessionLocal), без Depends/get_session:
+# Depends и yield-зависимости работают только внутри HTTP-запроса FastAPI.
+# """
+# #
+# import asyncio
+# import random
+# from datetime import date, timedelta
+
+# from loguru import logger
+# from sqlalchemy import func, insert, select
+# from sqlalchemy.ext.asyncio import AsyncSession
+
+# from backend.src.modules.db.database import AsyncSessionLocal
+# from backend.src.modules.db.models import (
+#     Faculty,
+#     Grade,
+#     Group,
+#     Professor,
+#     Student,
+#     Subject,
+#     student_subject,
+# )
+# from backend.src.modules.schemas.enums import ProfessorStatus, UserStatus
+
+# # ---------------------------------------------------------------------------
+# # Константы
+# # ---------------------------------------------------------------------------
+# FACULTIES = {
+#     "Факультет информационных технологий": ["ИВТ", "ПИ", "ИБ"],
+#     "Факультет экономики и менеджмента": ["ЭК", "МН", "ФК"],
+#     "Факультет юриспруденции": ["ЮР", "ГП"],
+#     "Факультет иностранных языков": ["ИЯ", "ПЕРЕВ"],
+# }
+# GROUP_YEARS = (21, 22, 23, 24)
+
+# MALE_NAMES = [
+#     "Александр",
+#     "Дмитрий",
+#     "Максим",
+#     "Сергей",
+#     "Андрей",
+#     "Алексей",
+#     "Артём",
+#     "Илья",
+#     "Кирилл",
+#     "Михаил",
+#     "Никита",
+#     "Матвей",
+#     "Роман",
+#     "Егор",
+#     "Иван",
+# ]
+# FEMALE_NAMES = [
+#     "Анна",
+#     "Мария",
+#     "Елена",
+#     "Дарья",
+#     "Алина",
+#     "Полина",
+#     "Виктория",
+#     "Екатерина",
+#     "София",
+#     "Анастасия",
+#     "Ксения",
+#     "Ольга",
+#     "Татьяна",
+#     "Ирина",
+# ]
+# MALE_SURNAMES = [
+#     "Иванов",
+#     "Смирнов",
+#     "Кузнецов",
+#     "Попов",
+#     "Васильев",
+#     "Петров",
+#     "Соколов",
+#     "Михайлов",
+#     "Новиков",
+#     "Морозов",
+#     "Волков",
+#     "Лебедев",
+#     "Козлов",
+#     "Орлов",
+# ]
+# MALE_PATRONYMICS = [
+#     "Александрович",
+#     "Дмитриевич",
+#     "Сергеевич",
+#     "Андреевич",
+#     "Алексеевич",
+#     "Михайлович",
+#     "Иванович",
+#     "Николаевич",
+# ]
+
+# SUBJECTS = [
+#     ("Программирование", 120),
+#     ("Базы данных", 90),
+#     ("Операционные системы", 80),
+#     ("Сети и телекоммуникации", 70),
+#     ("Математический анализ", 100),
+#     ("Линейная алгебра", 80),
+#     ("Дискретная математика", 70),
+#     ("Теория вероятностей", 60),
+#     ("Экономика", 90),
+#     ("Менеджмент", 80),
+#     ("Маркетинг", 70),
+#     ("Гражданское право", 100),
+#     ("Уголовное право", 90),
+#     ("Английский язык", 120),
+#     ("Немецкий язык", 100),
+#     ("История", 60),
+#     ("Философия", 50),
+#     ("Психология", 60),
+#     ("Информационная безопасность", 80),
+# ]
+
+# PROFESSORS_COUNT = 15
+# STUDENTS_COUNT = 120
+# GRADE_START = date(2023, 9, 1)
+# GRADE_END = date(2025, 6, 30)
+
+# _TR = dict(
+#     zip(
+#         "абвгдеёжзийклмнопрстуфхцчшщъыьэюя",
+#         [
+#             "a",
+#             "b",
+#             "v",
+#             "g",
+#             "d",
+#             "e",
+#             "e",
+#             "zh",
+#             "z",
+#             "i",
+#             "y",
+#             "k",
+#             "l",
+#             "m",
+#             "n",
+#             "o",
+#             "p",
+#             "r",
+#             "s",
+#             "t",
+#             "u",
+#             "f",
+#             "h",
+#             "ts",
+#             "ch",
+#             "sh",
+#             "sch",
+#             "",
+#             "y",
+#             "",
+#             "e",
+#             "yu",
+#             "ya",
+#         ],
+#     )
+# )
+
+
+# # ---------------------------------------------------------------------------
+# # Помощники
+# # ---------------------------------------------------------------------------
+# def translit(text: str) -> str:
+#     return "".join(_TR.get(c, c) for c in text.lower())
+
+
+# def random_date(start: date, end: date) -> date:
+#     return start + timedelta(days=random.randint(0, (end - start).days))
+
+
+# def random_person(idx: int) -> dict:
+#     """Поля, совпадающие с PersonMixin: name, surname, patronymic, username."""
+#     female = random.random() < 0.5
+#     name = random.choice(FEMALE_NAMES if female else MALE_NAMES)
+#     surname = random.choice(MALE_SURNAMES)
+#     patronymic = random.choice(MALE_PATRONYMICS)
+#     if female:
+#         surname += "а"  # Иванов -> Иванова
+#         patronymic = patronymic[:-2] + "на"  # Сергеевич -> Сергеевна
+#     return {
+#         "name": name,
+#         "surname": surname,
+#         "patronymic": patronymic if random.random() < 0.9 else None,
+#         "username": f"{translit(name)}_{translit(surname)}_{idx:03d}",
+#         # уникален из-за idx
+#     }
+
+
+# # ---------------------------------------------------------------------------
+# # Заполнение
+# # ---------------------------------------------------------------------------
+# async def seed(session: AsyncSession) -> None:
+#     # Защита от повторного запуска (Faculty.name и username уникальны)
+#     existing = await session.scalar(select(func.count()).select_from(Faculty))
+#     if existing:
+#         logger.warning("В БД уже есть данные, сидер пропущен.")
+#         return
+
+#     logger.info("Факультеты...")
+#     faculties = {name: Faculty(name=name) for name in FACULTIES}
+#     session.add_all(faculties.values())
+#     await session.flush()  # после flush у объектов появились id
+
+#     logger.info("Группы...")
+#     groups: list[Group] = []
+#     for fac_name, prefixes in FACULTIES.items():
+#         for year in GROUP_YEARS:
+#             for prefix in prefixes:
+#                 groups.append(
+#                     Group(name=f"{prefix}-{year}", faculty_id=faculties[fac_name].id)
+#                 )
+#     session.add_all(groups)
+
+#     logger.info("Профессора...")
+#     professors = [
+#         Professor(**random_person(i), status=random.choice(list(ProfessorStatus)))
+#         for i in range(1, PROFESSORS_COUNT + 1)
+#     ]
+#     session.add_all(professors)
+#     await session.flush()
+
+#     logger.info("Предметы...")
+#     subjects = [
+#         Subject(
+#             name=name,
+#             hours_per_semester=hours,
+#             professor_id=random.choice(professors).id,
+#         )
+#         for name, hours in SUBJECTS
+#     ]
+#     session.add_all(subjects)
+
+#     logger.info("Студенты...")
+#     students = [
+#         Student(
+#             **random_person(
+#                 1000 + i
+#             ),  # другой диапазон idx: username не пересекаются с профессорами
+#             status=random.choice(list(UserStatus)),
+#             group_id=random.choice(groups).id,
+#         )
+#         for i in range(1, STUDENTS_COUNT + 1)
+#     ]
+#     session.add_all(students)
+#     await session.flush()
+
+#     # ВАЖНО: НЕ делаем student.subjects.extend(...). Коллекция не загружена,
+#     # а в async ленивая подгрузка
+# даёт MissingGreenlet. Пишем в таблицу-связку напрямую.
+#     logger.info("Запись студентов на предметы...")
+#     enrollment: dict[int, list[Subject]] = {}  # student.id -> его предметы
+#     links: list[dict] = []
+#     for student in students:
+#         chosen = random.sample(subjects, k=random.randint(4, 8))
+#         enrollment[student.id] = chosen
+#         links += [{"student_id": student.id, "subject_id": s.id} for s in chosen]
+#     await session.execute(insert(student_subject), links)
+
+#     logger.info("Оценки...")
+#     grades: list[Grade] = []
+#     for student in students:
+#         for subject in enrollment[student.id]:  # берём из словаря, а не из ORM-связи
+#             for _ in range(random.randint(1, 4)):
+#                 grades.append(
+#                     Grade(
+#                         value=random.choices([2, 3, 4, 5], weights=[8, 22, 40, 30])[0],
+#                         graded_at=random_date(GRADE_START, GRADE_END),
+#                         student_id=student.id,
+#                         subject_id=subject.id,
+#                     )
+#                 )
+#     session.add_all(grades)
+#     await session.flush()
+
+#     logger.success(
+#         f"Готово: факультетов {len(faculties)}, групп {len(groups)}, "
+#         f"профессоров {len(professors)}, предметов {len(subjects)}, "
+#         f"студентов {len(students)}, связей {len(links)}, оценок {len(grades)}"
+#     )
+
+
+# async def main() -> None:
+#     # Отдельная сессия + одна транзакция: при любой ошибке откатится ВСЁ,
+#     # при успехе commit выполнится при выходе из блока session.begin().
+#     async with AsyncSessionLocal() as session:
+#         async with session.begin():
+#             await seed(session)
+
+
+# if __name__ == "__main__":
+#     asyncio.run(main())

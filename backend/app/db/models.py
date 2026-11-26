@@ -1,81 +1,20 @@
-from datetime import datetime, date
+from datetime import date
 from typing import Optional
-
 
 from sqlalchemy import (
     CheckConstraint,
     Column,
     Date,
-    DateTime,
     ForeignKey,
-    MetaData,
     SmallInteger,
     String,
     Table,
-    false,
-    func,
 )
+from sqlalchemy.orm import Mapped, mapped_column, relationship, configure_mappers
 
-from sqlalchemy.ext.asyncio import create_async_engine, AsyncAttrs, async_sessionmaker
-from sqlalchemy.orm import (
-    Mapped,
-    mapped_column,
-    DeclarativeBase,
-    relationship,
-    configure_mappers,
-)
-
-from modules.config.config import config
-
-from modules.models.enums import UserStatus, ProfessorStatus
-
-engine = create_async_engine(
-    url=config.urlconfig(), echo=config.debug, pool_size=10, max_overflow=20
-)
-
-async_session = async_sessionmaker(
-    engine,
-    expire_on_commit=False,
-)
-
-
-class Base(AsyncAttrs, DeclarativeBase):
-    # convention for postgresql naming
-    metadata = MetaData(
-        naming_convention={
-            "ix": "ix_%(column_0_label)s",
-            "uq": "uq_%(table_name)s_%(column_0_name)s",
-            "ck": "ck_%(table_name)s_%(constraint_name)s",
-            "fk": "fk_%(table_name)s_%(column_0_name)s_%(referred_table_name)s",
-            "pk": "pk_%(table_name)s",
-        }
-    )
-
-
-# Mixins for code shortening
-class TimestampMixin:
-    created_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), server_default=func.now()
-    )
-    updated_at: Mapped[datetime] = mapped_column(
-        DateTime(timezone=True), onupdate=func.now(), server_default=func.now()
-    )
-
-
-class PersonMixin:
-    name: Mapped[str] = mapped_column(String(64))
-    surname: Mapped[str] = mapped_column(String(64))
-    patronymic: Mapped[Optional[str]] = mapped_column(String(64))
-    username: Mapped[str] = mapped_column(String(64), unique=True)
-
-
-class SoftDeleteMixin:
-    is_deleted: Mapped[bool] = mapped_column(
-        default=False,
-        server_default=false(),
-        index=True,
-    )
-
+from .mixins import TimestampMixin, PersonMixin, SoftDeleteMixin
+from .schemas.enums import UserStatus, ProfessorStatus
+from .database import Base
 
 # Student subjects table
 student_subject = Table(
@@ -176,12 +115,6 @@ class Grade(TimestampMixin, SoftDeleteMixin, Base):
 
     student: Mapped["Student"] = relationship(back_populates="grades")
     subject: Mapped["Subject"] = relationship(back_populates="grades")
-
-
-async def init_db():
-    async with engine.begin() as conn:
-        await conn.run_sync(Base.metadata.create_all)
-    await engine.dispose()
 
 
 configure_mappers()
