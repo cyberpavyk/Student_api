@@ -1,7 +1,9 @@
 from pydantic import BaseModel, ConfigDict, Field
 from datetime import datetime, date
-from backend.app.db.schemas.enums import UserStatus, ProfessorStatus
+from backend.app.modules.enums.db import StudentStatus, ProfessorStatus
 from typing import Optional
+
+# _________________________Service_________________________
 
 
 class PersonBase(BaseModel):
@@ -16,24 +18,52 @@ class ORMModel(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
 
+class TimestampRead(ORMModel):
+    created_at: datetime
+    updated_at: datetime
+
+
+# _________________________Student_________________________
+
+
 class StudentCreate(PersonBase):
-    status: UserStatus
+    status: StudentStatus
     group_id: int | None = Field(default=None, gt=0)
+
+
+class StudentRead(PersonBase, TimestampRead):
+    id: int
+    status: StudentStatus
+    group_id: Optional[int]
+
+
+class StudentPut(PersonBase, ORMModel):
+    status: StudentStatus
+    group_id: int | None = Field(default=None, gt=0)
+
+
+class StudentPatch(PersonBase, ORMModel):
+    id: int
+
+
+# _________________________Professor_________________________
 
 
 class ProfessorCreate(PersonBase):
     status: ProfessorStatus
 
 
-class TimestampRead(ORMModel):
-    created_at: datetime
-    updated_at: datetime
-
-
-class StudentRead(PersonBase, TimestampRead):
+class ProfessorRead(PersonBase, TimestampRead):
     id: int
-    status: UserStatus
-    group_id: Optional[int]
+    status: ProfessorStatus
+
+
+class ProfessorPut(PersonBase, ORMModel):
+    status: ProfessorStatus
+
+
+class ProfessorPatch(PersonBase, ORMModel):
+    id: int
 
 
 # class ORMModel(BaseModel):

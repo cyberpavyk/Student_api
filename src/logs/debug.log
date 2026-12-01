@@ -1,0 +1,184 @@
+02-12-2026 01:05:09 | ERROR | Unhandled error on %s %s
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 312
+               │     └ 3
+               └ <function _main at 0x0000028100C93C10>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 312
+           │    └ <function BaseProcess._bootstrap at 0x0000028100B69DD0>
+           └ <SpawnProcess name='SpawnProcess-7' parent=20080 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x0000028100B69170>
+    └ <SpawnProcess name='SpawnProcess-7' parent=20080 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x00000281030001A0>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-7' parent=20080 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-7' parent=20080 started>
+    │    └ <function subprocess_started at 0x0000028102FD3950>
+    └ <SpawnProcess name='SpawnProcess-7' parent=20080 started>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=592, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x00000281030002F0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x0000028102F575E0>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x00000281030001A0>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x00000281030002F0>
+           │           │    │             └ [<socket.socket fd=592, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x0000028102FB6CF0>
+           │           └ <uvicorn.server.Server object at 0x00000281030002F0>
+           └ <function run at 0x0000028101582F00>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x0000028102FCA980>
+           │      └ <function Runner.run at 0x0000028101583320>
+           └ <asyncio.runners.Runner object at 0x0000028103001160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000002810157F7F0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000028103001160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x000002810157F740>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x0000028101581900>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000028100ED9F30>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000028106B506E0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52A50>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000028106A27380>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000028106B506E0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52A50>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52A50>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000028106B512B0>
+          └ <fastapi.applications.FastAPI object at 0x0000028106A27380>
+> File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000028106B3B530>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000028106B51160>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000028106B512B0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000028106B3B530>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000028106B52900>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000028106B51010>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000028106B51160>
+          └ <function wrap_app_handling_exceptions at 0x0000028104166140>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000028106B51010>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x0000028106A5F390>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000028106B51010>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x0000028106A5F390>>
+          └ <fastapi.routing.APIRouter object at 0x0000028106A5F390>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x0000028104190EB0>
+          └ APIRoute(path='/v1/people/student', name='create_student', methods=['POST'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000028106B38510>
+          └ APIRoute(path='/v1/people/student', name='create_student', methods=['POST'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BA00>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x0000028106B64F50>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000028106B3BB60>
+          └ <function wrap_app_handling_exceptions at 0x0000028104166140>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000028106B3BE20>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000028106B52...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000028106B3BB60>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x0000028106B64F50>
+                     └ <function get_request_handler.<locals>.app at 0x0000028106B383B0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 691, in app
+    content = await serialize_response(
+                    └ <function serialize_response at 0x0000028104199FE0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 296, in serialize_response
+    raise ResponseValidationError(
+          └ <class 'fastapi.exceptions.ResponseValidationError'>
+
+fastapi.exceptions.ResponseValidationError: 9 validation errors:
+  {'type': 'missing', 'loc': ('response', 'created_at'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'updated_at'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'name'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'surname'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'username'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'birthday'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'id'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'status'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+  {'type': 'missing', 'loc': ('response', 'group_id'), 'msg': 'Field required', 'input': {'error': 'Group not found'}}
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\api\v1\people.py", line 22, in create_student
+    POST /v1/people/student

@@ -13,7 +13,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship, configure_mappers
 
 from .mixins import TimestampMixin, PersonMixin, SoftDeleteMixin
-from .schemas.enums import UserStatus, ProfessorStatus
+from ..modules.enums.db import StudentStatus, ProfessorStatus
 from .database import Base
 
 # Student subjects table
@@ -34,7 +34,7 @@ class Student(TimestampMixin, SoftDeleteMixin, PersonMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    status: Mapped[UserStatus]
+    status: Mapped[StudentStatus]
     group_id: Mapped[Optional[int]] = mapped_column(
         ForeignKey("groups.id", ondelete="SET NULL"), index=True
     )

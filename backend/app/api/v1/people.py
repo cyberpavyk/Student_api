@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, status, HTTPException
 
 from ...db.database import SessionDep
 from ..schemas.models import (
@@ -13,6 +13,7 @@ from ..schemas.models import (
 )
 from ...service import people as people_service
 from ...modules.enums.people import PersonCodeEnum
+from ...db.models import Student, Professor
 
 router = APIRouter()
 
@@ -26,21 +27,22 @@ router = APIRouter()
     responses={409: {"description": "Student with this username already exsists"}},
 )
 async def create_student(student: StudentCreate, session: SessionDep):
-    res = await people_service.create_student(student, session)
-    if type(res) not in (Student, Professor):
+    res = await people_service.create_person(student, session)
+    if type(res) is not Student:
         raise HTTPException(status_code=400, detail=res)
     return res
 
 
 @router.get("/student/{id}", response_model=StudentRead)
 async def get_student(id: int, session: SessionDep):
-    return await people_service.get_person(id, PersonCodeEnum.STUDENT, session)
+    res = await people_service.get_person(id, PersonCodeEnum.STUDENT, session)
+    if isinstance(res, dict) and "error" in res:
+        raise HTTPException(status_code=404, detail=res)
 
 
 @router.patch("/student/{id}", response_model=StudentRead)
 async def patch_student(id: int, st_in: StudentPatch, session: SessionDep):
     return await people_service.patch_person(id, st_in, session)
-    return res
 
 
 @router.put("/student/{id}", response_model=StudentRead)
@@ -63,12 +65,17 @@ async def delete_student(id: int, session: SessionDep, soft: bool = True):
     responses={409: {"description": "Professor with this username already exsists"}},
 )
 async def create_professor(professor: ProfessorCreate, session: SessionDep):
-    return await people_service.create_person(professor, session)
+    res = await people_service.create_person(professor, session)
+    if type(res) is not Professor:
+        raise HTTPException(status_code=400, detail=res)
+    return res
 
 
 @router.get("/professor/{id}", response_model=ProfessorRead)
 async def get_professor(id: int, session: SessionDep):
-    return await people_service.get_person(id, PersonCodeEnum.PROFESSOR, session)
+    res = await people_service.get_person(id, PersonCodeEnum.PROFESSOR, session)
+    if isinstance(res, dict) and "error" in res:
+        raise HTTPException(status_code=404, detail=res)
 
 
 @router.patch("/professor/{id}", response_model=ProfessorRead)
