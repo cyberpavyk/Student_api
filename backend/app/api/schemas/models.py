@@ -1,4 +1,4 @@
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, EmailStr
 from datetime import datetime, date
 from backend.app.modules.enums.db import StudentStatus, ProfessorStatus
 from typing import Optional
@@ -12,6 +12,23 @@ class PersonBase(BaseModel):
     patronymic: str | None = Field(default=None, max_length=64)
     username: str = Field(max_length=64)
     birthday: date
+    email: EmailStr
+
+
+class PersonPatch(BaseModel):
+    name: Optional[str] = Field(default=None, min_length=1, max_length=64)
+    patronymic: Optional[str] = Field(default=None, max_length=64)
+    surname: Optional[str] = Field(default=None, min_length=1, max_length=64)
+    birthday: Optional[date] = Field(default=None)
+    email: Optional[EmailStr] = Field(default=None)
+
+
+class PersonPut(BaseModel):
+    name: str = Field(min_length=1, max_length=64)
+    patronymic: str = Field(max_length=64)
+    surname: str = Field(min_length=1, max_length=64)
+    birthday: date
+    email: EmailStr
 
 
 class ORMModel(BaseModel):
@@ -23,6 +40,10 @@ class TimestampRead(ORMModel):
     updated_at: datetime
 
 
+class SoftDeleteRead(ORMModel):
+    is_deleted: bool
+
+
 # _________________________Student_________________________
 
 
@@ -31,19 +52,20 @@ class StudentCreate(PersonBase):
     group_id: int | None = Field(default=None, gt=0)
 
 
-class StudentRead(PersonBase, TimestampRead):
+class StudentRead(PersonBase, TimestampRead, SoftDeleteRead):
     id: int
     status: StudentStatus
     group_id: Optional[int]
 
 
-class StudentPut(PersonBase, ORMModel):
+class StudentPatch(PersonPatch):
+    status: Optional[StudentStatus] = Field(default=None)
+    group_id: Optional[int] = Field(default=None, gt=0)
+
+
+class StudentPut(PersonPut):
+    group_id: int = Field(gt=0)
     status: StudentStatus
-    group_id: int | None = Field(default=None, gt=0)
-
-
-class StudentPatch(PersonBase, ORMModel):
-    id: int
 
 
 # _________________________Professor_________________________
@@ -53,17 +75,17 @@ class ProfessorCreate(PersonBase):
     status: ProfessorStatus
 
 
-class ProfessorRead(PersonBase, TimestampRead):
+class ProfessorRead(PersonBase, TimestampRead, SoftDeleteRead):
     id: int
     status: ProfessorStatus
 
 
-class ProfessorPut(PersonBase, ORMModel):
+class ProfessorPatch(PersonPatch):
+    status: Optional[ProfessorStatus] = Field(default=None)
+
+
+class ProfessorPut(PersonPut):
     status: ProfessorStatus
-
-
-class ProfessorPatch(PersonBase, ORMModel):
-    id: int
 
 
 # class ORMModel(BaseModel):
