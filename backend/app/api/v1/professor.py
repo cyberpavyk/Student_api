@@ -33,9 +33,11 @@ async def patch_professor(id: int, pf_data: ProfessorPatch, session: SessionDep)
 
 @router.put("/professor/{id}", response_model=ProfessorRead)
 async def put_professor(id: int, pr_in: ProfessorPut, session: SessionDep):
-    return people_service.put_person(id, pr_in, session)
+    return await people_service.put_person(id, pr_in, session)
 
 
 @router.delete("/professor/{id}", status_code=status.HTTP_204_NO_CONTENT)
 async def delete_professor(id: int, session: SessionDep, soft: bool = True):
-    return people_service.delete_person(id, PersonCodeEnum.PROFESSOR, soft, session)
+    return await people_service.delete_person(
+        id, PersonCodeEnum.PROFESSOR, soft, session
+    )
