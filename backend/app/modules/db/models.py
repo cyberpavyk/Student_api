@@ -13,7 +13,7 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship, configure_mappers
 
 from .mixins import TimestampMixin, PersonMixin, SoftDeleteMixin
-from ..modules.enums.db import StudentStatus, ProfessorStatus
+from ..enums.db import StudentStatus, ProfessorStatus
 from .database import Base
 
 # Student subjects table

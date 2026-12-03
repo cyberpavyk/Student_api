@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 from contextlib import asynccontextmanager
-from ..db.database import init_db
+from ..modules.db.database import init_db
 
 from .v1.professor import router as professor_router
 from .v1.student import router as student_router

@@ -1,7 +1,7 @@
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
 
-from ..db.models import Student, Professor, Group
+from ..modules.db.models import Student, Professor, Group
 from ..api.schemas.models import (
     StudentCreate,
     ProfessorCreate,
@@ -108,7 +108,7 @@ async def delete_person(
     # is_person_exsists а потом в depends
     conv = Student if model == PersonCodeEnum.STUDENT else Professor
 
-    result = await session.execute(select(conv).where(conv.id == id))  # noqa: 402
+    result = await session.execute(select(conv).where(conv.id == id))
     person = result.scalar_one_or_none()
     if not person:
         return False

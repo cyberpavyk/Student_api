@@ -10,7 +10,7 @@ from sqlalchemy.ext.asyncio import (
 from sqlalchemy.orm import DeclarativeBase
 from sqlalchemy import MetaData
 
-from ..modules.config.config import config
+from ..config.config import config
 
 engine = create_async_engine(
     url=config.urlconfig(), echo=config.debug, pool_size=10, max_overflow=20

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, status
 
-from ...db.database import SessionDep
+from ...modules.db.database import SessionDep
 from ..schemas.models import (
     ProfessorCreate,
     ProfessorRead,

@@ -13,7 +13,7 @@ from ..api.exceptions.people import (
     PersonNotFoundError,
 )
 from ..repository import people as people_repository
-from ..db.models import Student, Professor
+from ..modules.db.models import Student, Professor
 from ..modules.enums.people import PersonCodeEnum
 
 PersonTypeCreate = StudentCreate | ProfessorCreate
@@ -51,8 +51,7 @@ async def get_person(
 
     person = await people_repository.get_person(id, code, session)
     if not person:
-        pt = "Student" if code == PersonCodeEnum.STUDENT else "Professor"
-        raise PersonNotFoundError(person_type=pt, person_id=id)
+        raise PersonNotFoundError(person_type=code.value, person_id=id)
     return person
 
 
@@ -84,11 +83,9 @@ async def put_person(
 
 
 async def delete_person(
-    id: int, model: PersonCodeEnum, soft: bool, session: AsyncSession
+    id: int, code: PersonCodeEnum, soft: bool, session: AsyncSession
 ) -> None:
-    deleted = await people_repository.delete_person(id, model, soft, session)
+    deleted = await people_repository.delete_person(id, code, soft, session)
     if not deleted:
-        pt = "Student" if model == PersonCodeEnum.STUDENT else "Professor"
-        raise PersonNotFoundError(person_type=pt, person_id=id)
-
+        raise PersonNotFoundError(person_type=code.value, person_id=id)
     return

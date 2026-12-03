@@ -6,9 +6,9 @@ class PersonNotFoundError(NotFoundError):
 
     def __init__(self, person_type: str, person_id: int):
         super().__init__(
-            f"{person_type} with id={id} not found",
+            f"{person_type} with id={person_id} not found",
             person_type=person_type,
-            person_id=id,
+            person_id=person_id,
         )
 
 

@@ -20,5 +20,3 @@ class ConfigSettings(BaseSettings):
 
 
 config = ConfigSettings()
-
-print(config.urlconfig())
