@@ -1,4 +1,3 @@
-from pydantic import EmailStr
 from sqlalchemy.orm import Mapped, mapped_column
 from sqlalchemy import func, DateTime, String, false
 from typing import Optional
@@ -22,7 +21,7 @@ class PersonMixin:
     patronymic: Mapped[Optional[str]] = mapped_column(String(64))
     username: Mapped[str] = mapped_column(String(64), unique=True)
     birthday: Mapped[date]
-    email: Mapped[EmailStr]
+    email: Mapped[str] = mapped_column(String(255), unique=True)
 
 
 class SoftDeleteMixin:

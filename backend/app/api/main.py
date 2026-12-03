@@ -2,7 +2,8 @@ from fastapi import FastAPI
 from contextlib import asynccontextmanager
 from ..db.database import init_db
 
-from .v1.people import router as people_router
+from .v1.professor import router as professor_router
+from .v1.student import router as student_router
 from .exceptions.base import register_exception_handlers
 
 
@@ -14,7 +15,8 @@ async def lifespan(app: FastAPI):
 
 app = FastAPI(lifespan=lifespan)
 
-app.include_router(people_router, prefix="/v1/people", tags=["People"])
+app.include_router(professor_router, prefix="/v1", tags=["Professor"])
+app.include_router(student_router, prefix="/v1", tags=["Student"])
 register_exception_handlers(app)
 
 

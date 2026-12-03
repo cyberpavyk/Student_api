@@ -1,4 +1,3 @@
-from typing import Any
 from sqlalchemy.ext.asyncio import AsyncSession
 from ..api.schemas.models import (
     StudentCreate,
@@ -39,7 +38,7 @@ async def create_person(
 
     new_person = await people_repository.create_person(session, person)
 
-    if new_person is None:
+    if not new_person:
         if isinstance(person, StudentCreate):
             raise GroupNotFoundError(group_id=str(person.group_id))
 
@@ -48,25 +47,48 @@ async def create_person(
 
 async def get_person(
     id: int, code: PersonCodeEnum, session: AsyncSession
-) -> Any | dict[str, Any]:
+) -> PersonType:
 
     person = await people_repository.get_person(id, code, session)
-    if person is None:
+    if not person:
         pt = "Student" if code == PersonCodeEnum.STUDENT else "Professor"
-        raise PersonNotFoundError(person_type=pt, pers_id=id)
+        raise PersonNotFoundError(person_type=pt, person_id=id)
     return person
 
 
 # ___________________Patch__Put___________________
+# обьеденить в одну функцию либо тут либбо в репозитории
 
 
-async def patch_person(id: int, person_data: PersonTypePatch, session: AsyncSession):
+async def patch_person(
+    id: int, person_data: PersonTypePatch, session: AsyncSession
+) -> PersonType:
     person = await people_repository.patch_person(id, person_data, session)
-    # return person  # RAISE MAYBE
-    if person is None:
+    if not person:
         pt = "Student" if isinstance(person_data, StudentPatch) else "Professor"
-        raise PersonNotFoundError(person_type=pt, pers_id=id)
+        raise PersonNotFoundError(person_type=pt, person_id=id)
+    return person
 
 
-async def put_person(id: int, person_data: PersonTypePut):
-    pass
+async def put_person(
+    id: int, person_data: PersonTypePut, session: AsyncSession
+) -> PersonType:
+    person = await people_repository.put_person(id, person_data, session)
+    if not person:
+        pt = "Student" if isinstance(person_data, StudentPut) else "Professor"
+        raise PersonNotFoundError(person_type=pt, person_id=id)
+    return person
+
+
+# ___________________Delete___________________
+
+
+async def delete_person(
+    id: int, model: PersonCodeEnum, soft: bool, session: AsyncSession
+) -> None:
+    deleted = await people_repository.delete_person(id, model, soft, session)
+    if not deleted:
+        pt = "Student" if model == PersonCodeEnum.STUDENT else "Professor"
+        raise PersonNotFoundError(person_type=pt, person_id=id)
+
+    return

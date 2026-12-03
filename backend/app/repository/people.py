@@ -7,11 +7,14 @@ from ..api.schemas.models import (
     ProfessorCreate,
     StudentPatch,
     ProfessorPatch,
+    StudentPut,
+    ProfessorPut,
 )
 from ..modules.enums.people import PersonCodeEnum
 
 PersonCreateType = StudentCreate | ProfessorCreate
 PersonTypePatch = StudentPatch | ProfessorPatch
+PersonTypePut = StudentPut | ProfessorPut
 PersonType = Student | Professor
 
 
@@ -46,7 +49,6 @@ async def create_person(
     return person
 
 
-# тут все четко
 async def get_person(
     id: int, code: PersonCodeEnum, session: AsyncSession
 ) -> PersonType | None:
@@ -57,10 +59,10 @@ async def get_person(
     return res.scalar_one_or_none()
 
 
+# обьеденить
 async def patch_person(
     id: int, data: PersonTypePatch, session: AsyncSession
 ) -> PersonType | None:
-
     conv = Student if isinstance(data, StudentPatch) else Professor
 
     result = await session.execute(select(conv).where(conv.id == id))
@@ -73,5 +75,50 @@ async def patch_person(
     for field, value in update_data.items():
         setattr(person, field, value)
 
+    await session.flush()
     await session.refresh(person)
     return person
+
+
+async def put_person(
+    id: int, data: PersonTypePut, session: AsyncSession
+) -> PersonType | None:
+    conv = Student if isinstance(data, StudentPut) else Professor
+
+    result = await session.execute(select(conv).where(conv.id == id))
+    person = result.scalar_one_or_none()
+
+    if not person:
+        return None
+
+    update_data = data.model_dump()
+
+    for field, value in update_data.items():
+        setattr(person, field, value)
+
+    await session.flush()
+    await session.refresh(person)
+    return person
+
+
+async def delete_person(
+    id: int, model: PersonCodeEnum, soft: bool, session: AsyncSession
+) -> bool:
+    # conv result person во всех функциях перенести в
+    # is_person_exsists а потом в depends
+    conv = Student if model == PersonCodeEnum.STUDENT else Professor
+
+    result = await session.execute(select(conv).where(conv.id == id))  # noqa: 402
+    person = result.scalar_one_or_none()
+    if not person:
+        return False
+
+    match soft:
+        case True:
+            person.is_deleted = True
+        case False:
+            await session.delete(person)
+
+    await session.flush()
+
+    return True

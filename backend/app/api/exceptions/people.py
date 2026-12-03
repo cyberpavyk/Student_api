@@ -4,9 +4,11 @@ from .base import NotFoundError, AlreadyExistsError
 class PersonNotFoundError(NotFoundError):
     code = "person_not_found"
 
-    def __init__(self, person_type: str, pers_id: int):
+    def __init__(self, person_type: str, person_id: int):
         super().__init__(
-            f"{person_type} with id={id} not found", person_type=person_type, pers_id=id
+            f"{person_type} with id={id} not found",
+            person_type=person_type,
+            person_id=id,
         )
 
 

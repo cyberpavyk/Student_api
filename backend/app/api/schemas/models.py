@@ -4,6 +4,7 @@ from backend.app.modules.enums.db import StudentStatus, ProfessorStatus
 from typing import Optional
 
 # _________________________Service_________________________
+# мейби разделить на base и people и objects
 
 
 class PersonBase(BaseModel):
@@ -49,7 +50,7 @@ class SoftDeleteRead(ORMModel):
 
 class StudentCreate(PersonBase):
     status: StudentStatus
-    group_id: int | None = Field(default=None, gt=0)
+    group_id: Optional[int] | None = Field(default=None, gt=0)
 
 
 class StudentRead(PersonBase, TimestampRead, SoftDeleteRead):

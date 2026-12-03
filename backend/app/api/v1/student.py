@@ -1,0 +1,44 @@
+from fastapi import APIRouter, status
+
+from ...db.database import SessionDep
+from ..schemas.models import (
+    StudentRead,
+    StudentCreate,
+    StudentPut,
+    StudentPatch,
+)
+from ...service import people as people_service
+from ...modules.enums.people import PersonCodeEnum
+
+router = APIRouter()
+#  .where(conv.is_deleted == False) добавить возможность поиска по удаленным
+# пользователям во всех методах, добавить уникальность email. Нужно добавить проверку
+# на группу при использовании методов put и patch и протестить при использовании
+# добавить вместо <built in func id> правильное отражение при ошибках
+
+
+@router.post(
+    "/student", response_model=StudentRead, status_code=status.HTTP_201_CREATED
+)
+async def create_student(student: StudentCreate, session: SessionDep):
+    return await people_service.create_person(student, session)
+
+
+@router.get("/student/{id}", response_model=StudentRead)
+async def get_student(id: int, session: SessionDep):
+    return await people_service.get_person(id, PersonCodeEnum.STUDENT, session)
+
+
+@router.patch("/student/{id}", response_model=StudentRead)
+async def patch_student(id: int, st_data: StudentPatch, session: SessionDep):
+    return await people_service.patch_person(id, st_data, session)
+
+
+@router.put("/student/{id}", response_model=StudentRead)
+async def put_student(id: int, st_in: StudentPut, session: SessionDep):
+    return await people_service.put_person(id, st_in, session)
+
+
+@router.delete("/student/{id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_student(id: int, session: SessionDep, soft: bool = True):
+    return await people_service.delete_person(id, PersonCodeEnum.STUDENT, soft, session)
