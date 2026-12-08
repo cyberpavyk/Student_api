@@ -1,7 +1,8 @@
 from fastapi import APIRouter, status
 
-from ...modules.db.database import SessionDep
-from ..schemas.models import (
+from ...modules.types_defs.base import SessionDep
+
+from ..schemas.people import (
     StudentRead,
     StudentCreate,
     StudentPut,
@@ -31,12 +32,12 @@ async def get_student(id: int, session: SessionDep):
 
 @router.patch("/student/{id}", response_model=StudentRead)
 async def patch_student(id: int, st_data: StudentPatch, session: SessionDep):
-    return await people_service.patch_person(id, st_data, session)
+    return await people_service.update_person(id, st_data, session)
 
 
 @router.put("/student/{id}", response_model=StudentRead)
 async def put_student(id: int, st_in: StudentPut, session: SessionDep):
-    return await people_service.put_person(id, st_in, session)
+    return await people_service.update_person(id, st_in, session)
 
 
 @router.delete("/student/{id}", status_code=status.HTTP_204_NO_CONTENT)

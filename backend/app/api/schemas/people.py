@@ -1,19 +1,12 @@
-from pydantic import BaseModel, ConfigDict, Field, EmailStr
-from datetime import datetime, date
+from pydantic import BaseModel, Field, EmailStr
+from datetime import date
 from backend.app.modules.enums.db import StudentStatus, ProfessorStatus
 from typing import Optional
-
-# _________________________Service_________________________
-# мейби разделить на base и people и objects
-
-
-class PersonBase(BaseModel):
-    name: str = Field(max_length=64)
-    surname: str = Field(max_length=64)
-    patronymic: str | None = Field(default=None, max_length=64)
-    username: str = Field(max_length=64)
-    birthday: date
-    email: EmailStr
+from .base import (
+    PersonBase,
+    TimestampRead,
+    SoftDeleteRead,
+)
 
 
 class PersonPatch(BaseModel):
@@ -30,19 +23,6 @@ class PersonPut(BaseModel):
     surname: str = Field(min_length=1, max_length=64)
     birthday: date
     email: EmailStr
-
-
-class ORMModel(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
-
-
-class TimestampRead(ORMModel):
-    created_at: datetime
-    updated_at: datetime
-
-
-class SoftDeleteRead(ORMModel):
-    is_deleted: bool
 
 
 # _________________________Student_________________________

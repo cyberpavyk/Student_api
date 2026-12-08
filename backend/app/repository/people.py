@@ -1,124 +1,108 @@
 from sqlalchemy.ext.asyncio import AsyncSession
-from sqlalchemy import select
+# from sqlalchemy import select
 
 from ..modules.db.models import Student, Professor, Group
-from ..api.schemas.models import (
-    StudentCreate,
-    ProfessorCreate,
-    StudentPatch,
-    ProfessorPatch,
-    StudentPut,
-    ProfessorPut,
-)
 from ..modules.enums.people import PersonCodeEnum
+from ..modules.types_defs.people import (
+    Converter,
+    PersonTypeUpdate,
+    PersonTypeCreate,
+    PersonType,
+)
 
-PersonCreateType = StudentCreate | ProfessorCreate
-PersonTypePatch = StudentPatch | ProfessorPatch
-PersonTypePut = StudentPut | ProfessorPut
-PersonType = Student | Professor
+from . import base as base_repo
 
 
 # попробовать запихнуть в depends на слое сервис или на api
 async def is_person_exists(
     session: AsyncSession,
-    model: PersonCreateType,
+    model: PersonTypeCreate,
     username: str,
 ) -> bool:
-    conv = Student if isinstance(model, StudentCreate) else Professor
+    conv = Converter[type(model)]
+    return await base_repo.exists(
+        session, conv, include_deleted=True, username=username
+    )
 
-    stpt = select(conv).where(conv.username == username)
-    result = await session.execute(stpt)
-    return result.scalar_one_or_none() is not None
+
+async def create_professor(session: AsyncSession, data: dict):
+    return await base_repo.create(session, Professor, data)
 
 
-async def create_person(
-    session: AsyncSession, new_person: PersonCreateType
-) -> PersonType | None:
-    match new_person:
-        case StudentCreate():
-            if new_person.group_id is not None:
-                grp = await session.get(Group, new_person.group_id)
-                if grp is None:
-                    return None
-            person = Student(**new_person.model_dump(exclude_none=True))
-        case ProfessorCreate():
-            person = Professor(**new_person.model_dump(exclude_none=True))
-
-    session.add(person)
-    await session.flush()
-    return person
+async def create_student(session: AsyncSession, data: dict):
+    if data.get("group_id") is not None:
+        if await base_repo.get_by_id(session, Group, data["group_id"]) is None:
+            return None
+    return await base_repo.create(session, Student, data)
 
 
 async def get_person(
-    id: int, code: PersonCodeEnum, session: AsyncSession
+    id: int,
+    code: PersonCodeEnum,
+    session: AsyncSession,
+    include_deleted: bool = False,
 ) -> PersonType | None:
 
-    model = Student if code == PersonCodeEnum.STUDENT else Professor
-    smtp = select(model).where(model.id == id)
-    res = await session.execute(smtp)
-    return res.scalar_one_or_none()
+    return await base_repo.get_by_id(
+        session,
+        code.value,
+        id,
+        include_deleted=include_deleted,
+    )
+
+    # smtp = select(model).where(model.id == id)
+    # res = await session.execute(smtp)
+    # return res.scalar_one_or_none()
 
 
-# обьеденить
-async def patch_person(
-    id: int, data: PersonTypePatch, session: AsyncSession
+async def update_person(
+    id: int, model: PersonTypeUpdate, exclude_unset: bool, session: AsyncSession
 ) -> PersonType | None:
-    conv = Student if isinstance(data, StudentPatch) else Professor
+    conv = Converter[type(model)]
+    return await base_repo.update(
+        session,
+        conv,
+        id,
+        data=model.model_dump(exclude_unset=exclude_unset),
+    )
+    # result = await session.execute(select(conv).where(conv.id == id))
+    # person = result.scalar_one_or_none()
 
-    result = await session.execute(select(conv).where(conv.id == id))
-    person = result.scalar_one_or_none()
-    if not person:
-        return None
+    # if not person:
+    #     return None
 
-    update_data = data.model_dump(exclude_unset=True)
+    # update_data = model.model_dump(exclude_unset=exclude_unset)
 
-    for field, value in update_data.items():
-        setattr(person, field, value)
+    # for field, value in update_data.items():
+    #     setattr(person, field, value)
 
-    await session.flush()
-    await session.refresh(person)
-    return person
-
-
-async def put_person(
-    id: int, data: PersonTypePut, session: AsyncSession
-) -> PersonType | None:
-    conv = Student if isinstance(data, StudentPut) else Professor
-
-    result = await session.execute(select(conv).where(conv.id == id))
-    person = result.scalar_one_or_none()
-
-    if not person:
-        return None
-
-    update_data = data.model_dump()
-
-    for field, value in update_data.items():
-        setattr(person, field, value)
-
-    await session.flush()
-    await session.refresh(person)
-    return person
+    # await session.flush()
+    # await session.refresh(person)
+    # return person
 
 
 async def delete_person(
-    id: int, model: PersonCodeEnum, soft: bool, session: AsyncSession
+    id: int, code: PersonCodeEnum, soft: bool, session: AsyncSession
 ) -> bool:
     # conv result person во всех функциях перенести в
     # is_person_exsists а потом в depends
-    conv = Student if model == PersonCodeEnum.STUDENT else Professor
+    return await base_repo.delete(
+        session,
+        code.value,
+        id,
+        soft=soft,
+    )
+    # result = await session.execute(select(conv).where(conv.id == id))
+    # person = result.scalar_one_or_none()
+    # if not person:
+    #     return False
 
-    result = await session.execute(select(conv).where(conv.id == id))
-    person = result.scalar_one_or_none()
-    if not person:
-        return False
+    # match soft:
+    #     case True:
+    #         person.is_deleted = True
+    #     case False:
+    #         await session.delete(person)
 
-    match soft:
-        case True:
-            person.is_deleted = True
-        case False:
-            await session.delete(person)
+    # await session.flush()
 
-    await session.flush()
-
-    return True
+    # return True

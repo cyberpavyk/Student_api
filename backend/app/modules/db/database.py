@@ -1,5 +1,4 @@
-from typing import AsyncGenerator, Annotated
-from fastapi import Depends
+from typing import AsyncGenerator
 
 from sqlalchemy.ext.asyncio import (
     create_async_engine,
@@ -49,6 +48,3 @@ async def get_session() -> AsyncGenerator[AsyncSession, None]:
 async def init_db() -> None:
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
-
-
-SessionDep = Annotated[AsyncSession, Depends(get_session)]

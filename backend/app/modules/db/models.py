@@ -9,6 +9,7 @@ from sqlalchemy import (
     SmallInteger,
     String,
     Table,
+    func,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship, configure_mappers
 
@@ -105,7 +106,7 @@ class Grade(TimestampMixin, SoftDeleteMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     value: Mapped[int] = mapped_column(SmallInteger)
-    graded_at: Mapped[date] = mapped_column(Date)
+    graded_at: Mapped[date] = mapped_column(Date, default=func.current_date())
     student_id: Mapped[int] = mapped_column(
         ForeignKey("students.id", ondelete="CASCADE"), index=True
     )
