@@ -6,6 +6,7 @@ from ..schemas.people import (
     ProfessorRead,
     ProfessorPatch,
     ProfessorPut,
+    ProfessorDetail,
 )
 from ...service import people as people_service
 
@@ -22,8 +23,28 @@ async def create_profesor(professor: ProfessorCreate, session: SessionDep):
 
 
 @router.get("/professor/{id}", response_model=ProfessorRead)
-async def get_professor(id: int, session: SessionDep):
-    return await people_service.get_person(id, PersonCodeEnum.PROFESSOR, session)
+async def get_professor(id: int, session: SessionDep, include_deleted: bool = False):
+    return await people_service.get_person(
+        id,
+        PersonCodeEnum.PROFESSOR,
+        session,
+        include_deleted,
+    )
+
+
+@router.get("/professor/detail/{id}", response_model=ProfessorDetail)
+async def get_detailed_professor(
+    id: int,
+    session: SessionDep,
+    include_deleted: bool = False,
+):
+    return await people_service.get_person(
+        id,
+        PersonCodeEnum.PROFESSOR,
+        session,
+        include_deleted,
+        detailed=True,
+    )
 
 
 @router.patch("/professor/{id}", response_model=ProfessorRead)

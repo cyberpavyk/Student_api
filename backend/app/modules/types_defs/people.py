@@ -33,6 +33,15 @@ Converter: dict[type[PersonSchemas], type[PersonType]] = {
     ProfessorCreate: Professor,
 }
 
+ConverterStr: dict[type[PersonSchemas], str] = {
+    StudentPatch: "Student",
+    StudentPut: "Student",
+    StudentCreate: "Student",
+    ProfessorPut: "Professor",
+    ProfessorPatch: "Professor",
+    ProfessorCreate: "Professor",
+}
+
 PutOrPatch = {
     StudentPatch: True,
     StudentPut: False,

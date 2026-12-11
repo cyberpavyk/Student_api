@@ -2,6 +2,7 @@ from typing import Any, Sequence, TypeVar
 
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm.interfaces import ORMOption
 
 T = TypeVar("T")
 
@@ -19,8 +20,13 @@ async def get_by_id(
     id: int,
     *,
     include_deleted: bool = False,
+    options: Sequence[ORMOption] = (),
 ) -> T | None:
-    stmt = _select(model, include_deleted).where(model.id == id)  # type: ignore
+    stmt = (
+        _select(model, include_deleted)
+        .where(model.id == id)  # type: ignore
+        .options(*options)
+    )
     return (await session.execute(stmt)).scalar_one_or_none()
 
 
@@ -80,6 +86,7 @@ async def create(
     obj = model(**data)
     session.add(obj)
     await session.flush()
+    await session.refresh(obj)
     return obj
 
 
@@ -121,3 +128,13 @@ async def delete(
 
     await session.flush()
     return True
+
+
+async def is_taken(
+    session: AsyncSession,
+    model: type,
+    exclude_id: int | None = None,
+    **filters,
+) -> bool:
+    other = await get_by(session, model, include_deleted=True, **filters)
+    return other is not None and other.id != exclude_id

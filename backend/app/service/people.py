@@ -11,21 +11,21 @@ from ..modules.types_defs.people import (
     PersonTypeCreate,
     PersonType,
     PersonTypeUpdate,
-    Converter,
     PutOrPatch,
+    ConverterStr,
 )
 
 
 async def create_person(
     person: PersonTypeCreate, session: AsyncSession
 ) -> PersonType | None:
-    conv = Converter[type(person)]
 
     if await people_repository.is_person_exists(  # сделать depends
         session, model=person, username=person.username
     ):
+        conv = ConverterStr[type(person)]
         raise PersonAlreadyExistsError(
-            person_type=str(conv),
+            person_type=conv,
             username=person.username,
         )
     match person:
@@ -45,12 +45,22 @@ async def create_person(
 
 
 async def get_person(
-    id: int, code: PersonCodeEnum, session: AsyncSession
+    id: int,
+    code: PersonCodeEnum,
+    session: AsyncSession,
+    include_deleted: bool,
+    detailed: bool = False,
 ) -> PersonType:
 
-    person = await people_repository.get_person(id, code, session)
+    person = await people_repository.get_person(
+        id,
+        code,
+        session,
+        include_deleted,
+        detailed,
+    )
     if not person:
-        raise PersonNotFoundError(person_type=str(code.value), person_id=id)
+        raise PersonNotFoundError(person_type=code.value.__name__, person_id=id)
     return person
 
 
@@ -60,9 +70,8 @@ async def update_person(id: int, person_data: PersonTypeUpdate, session: AsyncSe
         id=id, model=person_data, session=session, exclude_unset=eu
     )
     if not person:
-        raise PersonNotFoundError(
-            person_type=str(Converter[type(person_data)]), person_id=id
-        )
+        conv = ConverterStr[type(person_data)]
+        raise PersonNotFoundError(person_type=conv, person_id=id)
     return person
 
 

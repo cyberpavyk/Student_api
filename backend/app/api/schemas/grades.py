@@ -1,31 +1,20 @@
-from pydantic import BaseModel, field_validator
+from pydantic import BaseModel, Field
 from datetime import date
 
 # from datetime import datetime, date
 from typing import Optional
 from .base import TimestampRead, SoftDeleteRead
+from .short import StudentShort, SubjectShort
 
 
-class GradeValue(BaseModel):
-    value: int
-
-    @field_validator("value")
-    def value_between_one_and_five(cls, v: int) -> float:
-        match v:
-            case _ if v <= 0:
-                raise ValueError("Amount must be positive or greater then 0")
-            case _ if v > 5:
-                raise ValueError("Amount must be between 1 and 5")
-        return v
+class GradeCreate(BaseModel):
+    value: int = Field(ge=1, le=5)
+    graded_at: Optional[date] = None
+    student_id: int = Field(gt=0)
+    subject_id: int = Field(gt=0)
 
 
-class GradeCreate(GradeValue):
-    graded_at: Optional[date]
-    student_id: int
-    subject_id: int
-
-
-class GradeRead(TimestampRead, SoftDeleteRead, BaseModel):
+class GradeRead(TimestampRead, SoftDeleteRead):
     id: int
     value: int
     graded_at: date
@@ -33,21 +22,16 @@ class GradeRead(TimestampRead, SoftDeleteRead, BaseModel):
     subject_id: int
 
 
+class GradeDetail(GradeRead):
+    student: StudentShort
+    subject: SubjectShort
+
+
 class GradePatch(BaseModel):
-    value: Optional[int]
-    graded_at: Optional[date]
-
-    @field_validator("value")
-    def value_between_one_and_five(cls, v: Optional[int]) -> Optional[int]:
-        if v is None:
-            return v
-        match v:
-            case _ if v <= 0:
-                raise ValueError("Amount must be positive or greater then 0")
-            case _ if v > 5:
-                raise ValueError("Amount must be between 1 and 5")
-        return v
+    value: Optional[int] = Field(default=None, ge=1, le=5)
+    graded_at: Optional[date] = None
 
 
-class GradePut(GradeValue):
+class GradePut(BaseModel):
+    value: int = Field(ge=1, le=5)
     graded_at: date

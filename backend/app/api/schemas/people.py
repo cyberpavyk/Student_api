@@ -2,11 +2,8 @@ from pydantic import BaseModel, Field, EmailStr
 from datetime import date
 from backend.app.modules.enums.db import StudentStatus, ProfessorStatus
 from typing import Optional
-from .base import (
-    PersonBase,
-    TimestampRead,
-    SoftDeleteRead,
-)
+from .base import PersonBase, TimestampRead, SoftDeleteRead
+from .short import GradeShort, GroupShort, SubjectShort
 
 
 class PersonPatch(BaseModel):
@@ -49,6 +46,12 @@ class StudentPut(PersonPut):
     status: StudentStatus
 
 
+class StudentDetail(StudentRead):
+    group: GroupShort | None
+    subjects: list[SubjectShort]
+    grades: list[GradeShort]
+
+
 # _________________________Professor_________________________
 
 
@@ -69,108 +72,5 @@ class ProfessorPut(PersonPut):
     status: ProfessorStatus
 
 
-# class ORMModel(BaseModel):
-#     model_config = ConfigDict(from_attributes=True)
-
-
-# class PersonUpdate(BaseModel):
-
-#     name: Optional[str] = Field(default=None, min_length=1, max_length=64)
-#     surname: Optional[str] = Field(default=None, min_length=1, max_length=64)
-#     patronymic: Optional[str] = Field(default=None, max_length=64)
-
-
-# # Faculty
-# class FacultyBase(BaseModel):
-#     name: str = Field(min_length=1, max_length=128)
-
-
-# class FacultyCreate(FacultyBase):
-#     pass
-
-
-# class FacultyRead(FacultyBase, TimestampRead):
-#     id: int
-
-
-# # Group
-# class GroupBase(BaseModel):
-#     name: str = Field(min_length=1, max_length=64)
-#     faculty_id: int
-
-
-# class GroupCreate(GroupBase):
-#     pass
-
-
-# class GroupUpdate(BaseModel):
-#     name: Optional[str] = Field(default=None, min_length=1, max_length=64)
-#     faculty_id: Optional[int]
-
-
-# class GroupRead(GroupBase, TimestampRead):
-#     id: int
-
-
-# Student
-# class StudentCreate(PersonBase):
-#     status: UserStatus
-#     group_id: Optional[int] = None
-
-
-# # class StudentUpdate(PersonUpdate):
-# #     status = Optional[UserStatus] = None
-
-
-# class StudentRead(PersonBase, TimestampRead):
-#     id: int
-#     status: UserStatus
-#     group_id: Optional[int]
-
-
-# # Professor
-# class ProfessorCreate(PersonBase):
-#     status: ProfessorStatus
-
-
-# class ProfessorUpdate(PersonUpdate):
-#     status: Optional[ProfessorStatus] = None
-
-
-# class ProfessorRead(PersonBase, TimestampRead):
-#     id: int
-#     status: ProfessorStatus
-
-
-# # Subject
-# class SubjectBase(BaseModel):
-#     name: str = Field(min_length=1, max_length=256)
-#     hours_per_semester: Annotated[int, Field(gt=0)]
-#     professor_id: int
-
-
-# class SubjectRead(SubjectBase, TimestampRead):
-#     id: int
-
-
-# # Grade
-# class GradBase(BaseModel):
-#     value: Annotated[int, Field(ge=1, le=5)]
-#     gradet_at: date
-
-
-# class GradeRead(GradBase, TimestampRead):
-#     id: int
-
-
-# # Connection
-# class StudentsWithGrades(StudentRead):
-#     grades: list[GradeRead]
-
-
-# class GroupWithStudents(GroupRead):
-#     students: list[StudentRead]
-
-
-# class SubjectWithStudents(SubjectRead):
-#     students: list[StudentRead]
+class ProfessorDetail(ProfessorRead):
+    subjects: list[SubjectShort]

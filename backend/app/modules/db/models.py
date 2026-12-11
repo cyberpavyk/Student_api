@@ -40,12 +40,18 @@ class Student(TimestampMixin, SoftDeleteMixin, PersonMixin, Base):
         ForeignKey("groups.id", ondelete="SET NULL"), index=True
     )
 
-    group: Mapped[Optional["Group"]] = relationship(back_populates="students")
+    group: Mapped[Optional["Group"]] = relationship(
+        back_populates="students", lazy="raise"
+    )
     subjects: Mapped[list["Subject"]] = relationship(
         secondary=student_subject,
         back_populates="students",
+        lazy="raise",
+        passive_deletes=True,
     )
-    grades: Mapped[list["Grade"]] = relationship(back_populates="student")
+    grades: Mapped[list["Grade"]] = relationship(
+        back_populates="student", lazy="raise", passive_deletes=True
+    )
 
     def __repr__(self) -> str:
         return f"Student(id={self.id}, username={self.username!r})"
@@ -56,10 +62,15 @@ class Group(TimestampMixin, SoftDeleteMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    name: Mapped[str] = mapped_column(String(64))
+    name: Mapped[str] = mapped_column(String(64), unique=True)
     faculty_id: Mapped[int] = mapped_column(ForeignKey("faculties.id"), index=True)
-    faculty: Mapped["Faculty"] = relationship(back_populates="groups")
-    students: Mapped[list["Student"]] = relationship(back_populates="group")
+    faculty: Mapped["Faculty"] = relationship(
+        back_populates="groups",
+        lazy="raise",
+    )
+    students: Mapped[list["Student"]] = relationship(
+        back_populates="group", lazy="raise", passive_deletes=True
+    )
 
 
 class Professor(PersonMixin, TimestampMixin, SoftDeleteMixin, Base):
@@ -67,7 +78,9 @@ class Professor(PersonMixin, TimestampMixin, SoftDeleteMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    subjects: Mapped[list["Subject"]] = relationship(back_populates="professor")
+    subjects: Mapped[list["Subject"]] = relationship(
+        back_populates="professor", lazy="raise"
+    )
     status: Mapped[ProfessorStatus]
 
 
@@ -77,7 +90,7 @@ class Faculty(TimestampMixin, SoftDeleteMixin, Base):
     id: Mapped[int] = mapped_column(primary_key=True)
 
     name: Mapped[str] = mapped_column(String(128), unique=True)
-    groups: Mapped[list["Group"]] = relationship(back_populates="faculty")
+    groups: Mapped[list["Group"]] = relationship(back_populates="faculty", lazy="raise")
 
 
 class Subject(TimestampMixin, SoftDeleteMixin, Base):
@@ -87,16 +100,21 @@ class Subject(TimestampMixin, SoftDeleteMixin, Base):
 
     id: Mapped[int] = mapped_column(primary_key=True)
 
-    name: Mapped[str] = mapped_column(String(256))
+    name: Mapped[str] = mapped_column(String(256), unique=True)
     hours_per_semester: Mapped[int]
 
     professor_id: Mapped[int] = mapped_column(ForeignKey("professors.id"), index=True)
     professor: Mapped["Professor"] = relationship(back_populates="subjects")
     students: Mapped[list["Student"]] = relationship(
-        secondary=student_subject, back_populates="subjects"
+        secondary=student_subject,
+        back_populates="subjects",
+        lazy="raise",
+        passive_deletes=True,
     )
 
-    grades: Mapped[list["Grade"]] = relationship(back_populates="subject")
+    grades: Mapped[list["Grade"]] = relationship(
+        back_populates="subject", lazy="raise", passive_deletes=True
+    )
 
 
 class Grade(TimestampMixin, SoftDeleteMixin, Base):
@@ -114,8 +132,8 @@ class Grade(TimestampMixin, SoftDeleteMixin, Base):
         ForeignKey("subjects.id", ondelete="CASCADE"), index=True
     )
 
-    student: Mapped["Student"] = relationship(back_populates="grades")
-    subject: Mapped["Subject"] = relationship(back_populates="grades")
+    student: Mapped["Student"] = relationship(back_populates="grades", lazy="raise")
+    subject: Mapped["Subject"] = relationship(back_populates="grades", lazy="raise")
 
 
 configure_mappers()

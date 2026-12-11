@@ -1,10 +1,8 @@
-from pydantic import BaseModel, Field, ConfigDict
-
+from pydantic import BaseModel, Field
 from typing import Optional
 
-
-class ORMModel(BaseModel):
-    model_config = ConfigDict(from_attributes=True)
+from .base import TimestampRead, SoftDeleteRead
+from .short import FacultyShort, StudentShort
 
 
 class GroupCreate(BaseModel):
@@ -12,19 +10,22 @@ class GroupCreate(BaseModel):
     faculty_id: int
 
 
-class GroupRead(ORMModel):
+class GroupRead(TimestampRead, SoftDeleteRead):
     id: int
     name: str
     faculty_id: int
-    faculty: str
-    students: list
+
+
+class GroupDetail(GroupRead):
+    faculty: FacultyShort
+    students: list[StudentShort]
 
 
 class GroupPatch(BaseModel):
-    name: Optional[str] = Field(default=None, min_length=1, max_length=255)
-    faculty_id: Optional[int] = Field(default=None)
+    name: Optional[str] = Field(default=None, min_length=1, max_length=64)
+    faculty_id: Optional[int] = Field(default=None, gt=0)
 
 
 class GroupPut(BaseModel):
-    name: Optional[str]
-    faculty_id: Optional[int]
+    name: str = Field(min_length=1, max_length=64)
+    faculty_id: int = Field(gt=0)

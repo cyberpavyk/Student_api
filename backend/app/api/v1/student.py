@@ -7,13 +7,13 @@ from ..schemas.people import (
     StudentCreate,
     StudentPut,
     StudentPatch,
+    StudentDetail,
 )
 from ...service import people as people_service
 from ...modules.enums.people import PersonCodeEnum
 
 router = APIRouter()
-#  .where(conv.is_deleted == False) добавить возможность поиска по удаленным
-# пользователям во всех методах, добавить уникальность email. Нужно добавить проверку
+# добавить уникальность email.
 # на группу при использовании методов put и patch и протестить при использовании
 # добавить вместо <built in func id> правильное отражение при ошибках
 
@@ -26,8 +26,32 @@ async def create_student(student: StudentCreate, session: SessionDep):
 
 
 @router.get("/student/{id}", response_model=StudentRead)
-async def get_student(id: int, session: SessionDep):
-    return await people_service.get_person(id, PersonCodeEnum.STUDENT, session)
+async def get_student(
+    id: int,
+    session: SessionDep,
+    include_deleted: bool = False,
+):
+    return await people_service.get_person(
+        id,
+        PersonCodeEnum.STUDENT,
+        session,
+        include_deleted,
+    )
+
+
+@router.get("/student/detail/{id}", response_model=StudentDetail)
+async def get_detailed_student(
+    id: int,
+    session: SessionDep,
+    include_deleted: bool = False,
+):
+    return await people_service.get_person(
+        id,
+        PersonCodeEnum.STUDENT,
+        session,
+        include_deleted,
+        detailed=True,
+    )
 
 
 @router.patch("/student/{id}", response_model=StudentRead)

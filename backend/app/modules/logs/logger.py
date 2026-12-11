@@ -1,13 +1,12 @@
 from loguru import logger
 
-
 logger.add(
-    'src/logs/debug.log',
+    "backend/app/logs/debug.log",
     level="DEBUG",
     rotation="50 MB",
-    compression='zip',
+    compression="zip",
     enqueue=True,
     backtrace=True,
     diagnose=True,
-    format="{time:DD-MM-YYYY HH:mm:ss} | {level} | {message}"
-    )
+    format="{time:DD-MM-YYYY HH:mm:ss} | {level} | {message}",
+)

@@ -1,0 +1,1104 @@
+10-12-2026 20:38:01 | ERROR | Unhandled error on GET /v1/student/detail/1
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 328
+               │     └ 3
+               └ <function _main at 0x000002C6B92C3C10>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 328
+           │    └ <function BaseProcess._bootstrap at 0x000002C6B9199DD0>
+           └ <SpawnProcess name='SpawnProcess-1' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x000002C6B9199170>
+    └ <SpawnProcess name='SpawnProcess-1' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x000002C6BB5F01A0>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-1' parent=21092 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-1' parent=21092 started>
+    │    └ <function subprocess_started at 0x000002C6BB5C3950>
+    └ <SpawnProcess name='SpawnProcess-1' parent=21092 started>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x000002C6BB5F02F0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x000002C6BB5475E0>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x000002C6BB5F01A0>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x000002C6BB5F02F0>
+           │           │    │             └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x000002C6BB5A6CF0>
+           │           └ <uvicorn.server.Server object at 0x000002C6BB5F02F0>
+           └ <function run at 0x000002C6BB132F00>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x000002C6BB5BA980>
+           │      └ <function Runner.run at 0x000002C6BB133320>
+           └ <asyncio.runners.Runner object at 0x000002C6BB5F1160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x000002C6BB12F7F0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x000002C6BB5F1160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x000002C6BB12F740>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x000002C6BB131900>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x000002C6B9509F30>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x000002C6BF302A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D710>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x000002C6BF1D3B60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x000002C6BF302A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D710>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D710>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x000002C6BF303620>
+          └ <fastapi.applications.FastAPI object at 0x000002C6BF1D3B60>
+> File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x000002C6BEE07530>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x000002C6BF3034D0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x000002C6BF303620>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x000002C6BEE07530>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x000002C6BEE07CD0>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x000002C6BF303380>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x000002C6BF3034D0>
+          └ <function wrap_app_handling_exceptions at 0x000002C6BC7B1590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x000002C6BF303380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x000002C6BF27E250>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x000002C6BF303380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x000002C6BF27E250>>
+          └ <fastapi.routing.APIRouter object at 0x000002C6BF27E250>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x000002C6BC7DC300>
+          └ APIRoute(path='/v1/student/detail/{id}', name='get_detailed_student', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x000002C6BF287D70>
+          └ APIRoute(path='/v1/student/detail/{id}', name='get_detailed_student', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE514E0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x000002C6BEE50C00>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x000002C6BEE50720>
+          └ <function wrap_app_handling_exceptions at 0x000002C6BC7B1590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x000002C6BEE500F0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x000002C6BF32D...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x000002C6BEE50720>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x000002C6BEE50C00>
+                     └ <function get_request_handler.<locals>.app at 0x000002C6BF287CC0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 691, in app
+    content = await serialize_response(
+                    └ <function serialize_response at 0x000002C6BC7E1430>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 296, in serialize_response
+    raise ResponseValidationError(
+          └ <class 'fastapi.exceptions.ResponseValidationError'>
+
+fastapi.exceptions.ResponseValidationError: 2 validation errors:
+  {'type': 'missing', 'loc': ('response', 'group', 'username'), 'msg': 'Field required', 'input': <backend.app.modules.db.models.Group object at 0x000002C6BF335480>}
+  {'type': 'missing', 'loc': ('response', 'group', 'surname'), 'msg': 'Field required', 'input': <backend.app.modules.db.models.Group object at 0x000002C6BF335480>}
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\api\v1\student.py", line 42, in get_detailed_student
+    GET /v1/student/detail/{id}
+10-12-2026 20:58:06 | ERROR | Unhandled error on GET /v1/professor/detail/1
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 340
+               │     └ 3
+               └ <function _main at 0x0000018252A53C10>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 340
+           │    └ <function BaseProcess._bootstrap at 0x0000018252929DD0>
+           └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x0000018252929170>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x0000018254D701A0>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    └ <function subprocess_started at 0x0000018254D43950>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x0000018254D702F0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x0000018254CC75E0>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x0000018254D701A0>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           │           │    │             └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x0000018254D22CF0>
+           │           └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           └ <function run at 0x00000182548D2F00>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x0000018254D3A980>
+           │      └ <function Runner.run at 0x00000182548D3320>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x00000182548CF7F0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x00000182548CF740>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x00000182548D1900>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000018252C99F30>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC7D0>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC7D0>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC7D0>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+          └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+> File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258AA7320>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258AA7320>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000018258AB4FC0>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x00000182589FE250>>
+          └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x0000018255F5C300>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000018258A06AE0>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA73D0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x0000018258AB95B0>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA7530>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA77F0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AEC...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA7530>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x0000018258AB95B0>
+                     └ <function get_request_handler.<locals>.app at 0x0000018258A06A30>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x0000018255F61590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'session': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AED810>, 'id': 1, 'include_deleted': False}
+                 │         └ <function get_detailed_professor at 0x0000018258903060>
+                 └ Dependant(path_params=[ModelField(field_info=Path(PydanticUndefined), name='id', mode='validation', config=None)], query_para...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\api\v1\professor.py", line 41, in get_detailed_professor
+    return await people_service.get_person(
+                 │              └ <function get_person at 0x0000018258796560>
+                 └ <module 'backend.app.service.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\service\people.py", line 55, in get_person
+    person = await people_repository.get_person(
+                   │                 └ <function get_person at 0x0000018258796140>
+                   └ <module 'backend.app.repository.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backen...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\people.py", line 57, in get_person
+    return await base_repo.get_by_id(
+                 │         └ <function get_by_id at 0x0000018258795380>
+                 └ <module 'backend.app.repository.base' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\base.py", line 30, in get_by_id
+    return (await session.execute(stmt)).scalar_one_or_none()
+                  │       │       └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+                  │       └ <function AsyncSession.execute at 0x0000018258147D70>
+                  └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AED810>
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 651, in execute
+    result = await greenlet_spawn(
+                   └ <function greenlet_spawn at 0x0000018256152610>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 199, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             │       │       │       └ {'params': None, 'execution_options': immutabledict({'prebuffer_rows': True}), 'bind_arguments': None}
+             │       │       └ (<sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>,)
+             │       └ <method 'switch' of 'greenlet.greenlet' objects>
+             └ <_AsyncIoGreenlet object at 0x00000182589C1680 (otid=0x00000182554B1040) dead>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           │    └ <function Session._execute_internal at 0x0000018257FDD430>
+           └ <sqlalchemy.orm.session.Session object at 0x0000018258AEC690>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    │                 └ <classmethod(<function _AbstractORMCompileState.orm_execute_statement at 0x0000018257BFA820>)>
+    └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 320, in orm_execute_statement
+    result = conn.execute(
+             │    └ <function Connection.execute at 0x00000182578C8250>
+             └ <sqlalchemy.engine.base.Connection object at 0x0000018258AB5A70>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1463, in execute
+    return meth(
+           └ <bound method ClauseElement._execute_on_connection of <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           │          └ <function Connection._execute_clauseelement at 0x00000182578C8930>
+           └ <sqlalchemy.engine.base.Connection object at 0x0000018258AB5A70>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1674, in _execute_clauseelement
+    elem._compile_w_cache(
+    │    └ <function ClauseElement._compile_w_cache at 0x00000182575DA980>
+    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 733, in _compile_w_cache
+    compiled_sql = self._compiler(
+                   │    └ <function CompilerElement._compiler at 0x00000182575D8880>
+                   └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 330, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           │       │                  │        │       └ {'cache_key': CacheKey(key=(0, <class 'sqlalchemy.sql.selectable.Select'>, '_raw_columns', ((Table('professors', MetaData(), ...
+           │       │                  │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+           │       │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+           │       └ <class 'sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg'>
+           └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 1544, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    │        │        │     │        │            └ {'schema_translate_map': None}
+    │        │        │     │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+    │        │        │     └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+    │        │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+    │        └ <function Compiled.__init__ at 0x000001825780C1A0>
+    └ <class 'sqlalchemy.sql.compiler.Compiled'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 937, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+    │    │        │    │       │    │            └ immutabledict({})
+    │    │        │    │       │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+    │    │        │    │       └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+    │    │        │    └ <function Compiled.process at 0x000001825780C720>
+    │    │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+    │    └ ''
+    └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 973, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           │   │                  │       └ {}
+           │   │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+           │   └ <function Visitable._generate_compiler_dispatch.<locals>._compiler_dispatch at 0x0000018257722090>
+           └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+           │    │       └ {}
+           │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+           └ <bound method SQLCompiler.visit_select of <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AE...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 5203, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+                    │           └ <bound method CompileState.create_for_statement of <class 'sqlalchemy.sql.base.CompileState'>>
+                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           │     │                    │          │           └ {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+           │     │                    │          └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED1D0>
+           │     │                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258663AD0>
+           │     └ <classmethod(<function _ORMCompileState.create_for_statement at 0x0000018257BFAC40>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 465, in create_for_statement
+    return cls._create_orm_context(
+           │   └ <classmethod(<function _ORMSelectCompileState._create_orm_context at 0x0000018257C44510>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 1256, in _create_orm_context
+    opt.process_compile_state(self)
+    │   │                     └ <sqlalchemy.orm.context._ORMSelectCompileState object at 0x0000018258BF2150>
+    │   └ <function _AbstractLoad.process_compile_state at 0x0000018258014A90>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x000001825890CA40>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 919, in process_compile_state
+    self._process(
+    │    └ <function Load._process at 0x00000182580157A0>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x000001825890CA40>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1147, in _process
+    loader.process_compile_state(
+    │      └ <function _LoadElement.process_compile_state at 0x00000182580175E0>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7460>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1720, in process_compile_state
+    keys = self._prepare_for_compile_state(
+           │    └ <function _AttributeStrategyLoad._prepare_for_compile_state at 0x000001825801C5C0>
+           └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7460>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 2123, in _prepare_for_compile_state
+    self._raise_for_no_match(parent_loader, mapper_entities)
+    │    │                   │              └ [<sqlalchemy.orm.context._MapperEntity object at 0x0000018258AD0A50>]
+    │    │                   └ <sqlalchemy.orm.strategy_options.Load object at 0x000001825890CA40>
+    │    └ <function _LoadElement._raise_for_no_match at 0x0000018258017270>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7460>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1629, in _raise_for_no_match
+    raise sa_exc.ArgumentError(
+          │      └ <class 'sqlalchemy.exc.ArgumentError'>
+          └ <module 'sqlalchemy.exc' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\.venv\\Lib\\site-pack...
+
+sqlalchemy.exc.ArgumentError: Mapped class Student referenced in option joinedload(Student.group) does not apply to any of the root entities in this query, e.g. Professor. Please specify the full path from one of the root entities to the target attribute. 
+10-12-2026 20:58:12 | ERROR | Unhandled error on GET /v1/professor/detail/2
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 340
+               │     └ 3
+               └ <function _main at 0x0000018252A53C10>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 340
+           │    └ <function BaseProcess._bootstrap at 0x0000018252929DD0>
+           └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x0000018252929170>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x0000018254D701A0>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    └ <function subprocess_started at 0x0000018254D43950>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x0000018254D702F0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x0000018254CC75E0>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x0000018254D701A0>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           │           │    │             └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x0000018254D22CF0>
+           │           └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           └ <function run at 0x00000182548D2F00>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x0000018254D3A980>
+           │      └ <function Runner.run at 0x00000182548D3320>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x00000182548CF7F0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x00000182548CF740>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x00000182548D1900>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000018252C99F30>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4FC0>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4FC0>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4FC0>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+          └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+> File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258B6EB90>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258B6EB90>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000018258A8F020>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x00000182589FE250>>
+          └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x0000018255F5C300>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000018258A06AE0>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7AB0>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x0000018258912950>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA75E0>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7740>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB4...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA75E0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x0000018258912950>
+                     └ <function get_request_handler.<locals>.app at 0x0000018258A06A30>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x0000018255F61590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'session': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AB5A70>, 'id': 2, 'include_deleted': False}
+                 │         └ <function get_detailed_professor at 0x0000018258903060>
+                 └ Dependant(path_params=[ModelField(field_info=Path(PydanticUndefined), name='id', mode='validation', config=None)], query_para...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\api\v1\professor.py", line 41, in get_detailed_professor
+    return await people_service.get_person(
+                 │              └ <function get_person at 0x0000018258796560>
+                 └ <module 'backend.app.service.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\service\people.py", line 55, in get_person
+    person = await people_repository.get_person(
+                   │                 └ <function get_person at 0x0000018258796140>
+                   └ <module 'backend.app.repository.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backen...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\people.py", line 57, in get_person
+    return await base_repo.get_by_id(
+                 │         └ <function get_by_id at 0x0000018258795380>
+                 └ <module 'backend.app.repository.base' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\base.py", line 30, in get_by_id
+    return (await session.execute(stmt)).scalar_one_or_none()
+                  │       │       └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+                  │       └ <function AsyncSession.execute at 0x0000018258147D70>
+                  └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AB5A70>
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 651, in execute
+    result = await greenlet_spawn(
+                   └ <function greenlet_spawn at 0x0000018256152610>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 199, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             │       │       │       └ {'params': None, 'execution_options': immutabledict({'prebuffer_rows': True}), 'bind_arguments': None}
+             │       │       └ (<sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>,)
+             │       └ <method 'switch' of 'greenlet.greenlet' objects>
+             └ <_AsyncIoGreenlet object at 0x0000018258AD6C00 (otid=0x00000182554B1040) dead>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           │    └ <function Session._execute_internal at 0x0000018257FDD430>
+           └ <sqlalchemy.orm.session.Session object at 0x0000018258AB5940>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    │                 └ <classmethod(<function _AbstractORMCompileState.orm_execute_statement at 0x0000018257BFA820>)>
+    └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 320, in orm_execute_statement
+    result = conn.execute(
+             │    └ <function Connection.execute at 0x00000182578C8250>
+             └ <sqlalchemy.engine.base.Connection object at 0x0000018258AB9010>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1463, in execute
+    return meth(
+           └ <bound method ClauseElement._execute_on_connection of <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           │          └ <function Connection._execute_clauseelement at 0x00000182578C8930>
+           └ <sqlalchemy.engine.base.Connection object at 0x0000018258AB9010>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1674, in _execute_clauseelement
+    elem._compile_w_cache(
+    │    └ <function ClauseElement._compile_w_cache at 0x00000182575DA980>
+    └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 733, in _compile_w_cache
+    compiled_sql = self._compiler(
+                   │    └ <function CompilerElement._compiler at 0x00000182575D8880>
+                   └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 330, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           │       │                  │        │       └ {'cache_key': CacheKey(key=(0, <class 'sqlalchemy.sql.selectable.Select'>, '_raw_columns', ((Table('professors', MetaData(), ...
+           │       │                  │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+           │       │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+           │       └ <class 'sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg'>
+           └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 1544, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    │        │        │     │        │            └ {'schema_translate_map': None}
+    │        │        │     │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+    │        │        │     └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+    │        │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+    │        └ <function Compiled.__init__ at 0x000001825780C1A0>
+    └ <class 'sqlalchemy.sql.compiler.Compiled'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 937, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+    │    │        │    │       │    │            └ immutabledict({})
+    │    │        │    │       │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+    │    │        │    │       └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+    │    │        │    └ <function Compiled.process at 0x000001825780C720>
+    │    │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+    │    └ ''
+    └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 973, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           │   │                  │       └ {}
+           │   │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+           │   └ <function Visitable._generate_compiler_dispatch.<locals>._compiler_dispatch at 0x0000018257722090>
+           └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+           │    │       └ {}
+           │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+           └ <bound method SQLCompiler.visit_select of <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AE...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 5203, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+                    │           └ <bound method CompileState.create_for_statement of <class 'sqlalchemy.sql.base.CompileState'>>
+                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           │     │                    │          │           └ {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+           │     │                    │          └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AEC690>
+           │     │                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018257B3D230>
+           │     └ <classmethod(<function _ORMCompileState.create_for_statement at 0x0000018257BFAC40>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 465, in create_for_statement
+    return cls._create_orm_context(
+           │   └ <classmethod(<function _ORMSelectCompileState._create_orm_context at 0x0000018257C44510>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 1256, in _create_orm_context
+    opt.process_compile_state(self)
+    │   │                     └ <sqlalchemy.orm.context._ORMSelectCompileState object at 0x0000018258BF2150>
+    │   └ <function _AbstractLoad.process_compile_state at 0x0000018258014A90>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x0000018258923AC0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 919, in process_compile_state
+    self._process(
+    │    └ <function Load._process at 0x00000182580157A0>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x0000018258923AC0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1147, in _process
+    loader.process_compile_state(
+    │      └ <function _LoadElement.process_compile_state at 0x00000182580175E0>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1720, in process_compile_state
+    keys = self._prepare_for_compile_state(
+           │    └ <function _AttributeStrategyLoad._prepare_for_compile_state at 0x000001825801C5C0>
+           └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 2123, in _prepare_for_compile_state
+    self._raise_for_no_match(parent_loader, mapper_entities)
+    │    │                   │              └ [<sqlalchemy.orm.context._MapperEntity object at 0x0000018258AD1850>]
+    │    │                   └ <sqlalchemy.orm.strategy_options.Load object at 0x0000018258923AC0>
+    │    └ <function _LoadElement._raise_for_no_match at 0x0000018258017270>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1629, in _raise_for_no_match
+    raise sa_exc.ArgumentError(
+          │      └ <class 'sqlalchemy.exc.ArgumentError'>
+          └ <module 'sqlalchemy.exc' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\.venv\\Lib\\site-pack...
+
+sqlalchemy.exc.ArgumentError: Mapped class Student referenced in option joinedload(Student.group) does not apply to any of the root entities in this query, e.g. Professor. Please specify the full path from one of the root entities to the target attribute. 
+10-12-2026 20:58:14 | ERROR | Unhandled error on GET /v1/professor/detail/1
+Traceback (most recent call last):
+
+  File "<string>", line 1, in <module>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 122, in spawn_main
+    exitcode = _main(fd, parent_sentinel)
+               │     │   └ 340
+               │     └ 3
+               └ <function _main at 0x0000018252A53C10>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\spawn.py", line 135, in _main
+    return self._bootstrap(parent_sentinel)
+           │    │          └ 340
+           │    └ <function BaseProcess._bootstrap at 0x0000018252929DD0>
+           └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 320, in _bootstrap
+    self.run()
+    │    └ <function BaseProcess.run at 0x0000018252929170>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\multiprocessing\process.py", line 108, in run
+    self._target(*self._args, **self._kwargs)
+    │    │        │    │        │    └ {'config': <uvicorn.config.Config object at 0x0000018254D701A0>, 'target': <bound method Server.run of <uvicorn.server.Server...
+    │    │        │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    │        │    └ ()
+    │    │        └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+    │    └ <function subprocess_started at 0x0000018254D43950>
+    └ <SpawnProcess name='SpawnProcess-85' parent=21092 started>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\_subprocess.py", line 80, in subprocess_started
+    target(sockets=sockets)
+    │              └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+    └ <bound method Server.run of <uvicorn.server.Server object at 0x0000018254D702F0>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\server.py", line 75, in run
+    return asyncio_run(self.serve(sockets=sockets), loop_factory=self.config.get_loop_factory())
+           │           │    │             │                      │    │      └ <function Config.get_loop_factory at 0x0000018254CC75E0>
+           │           │    │             │                      │    └ <uvicorn.config.Config object at 0x0000018254D701A0>
+           │           │    │             │                      └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           │           │    │             └ [<socket.socket fd=576, family=2, type=1, proto=6, laddr=('127.0.0.1', 8000)>]
+           │           │    └ <function Server.serve at 0x0000018254D22CF0>
+           │           └ <uvicorn.server.Server object at 0x0000018254D702F0>
+           └ <function run at 0x00000182548D2F00>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 204, in run
+    return runner.run(main)
+           │      │   └ <coroutine object Server.serve at 0x0000018254D3A980>
+           │      └ <function Runner.run at 0x00000182548D3320>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\runners.py", line 127, in run
+    return self._loop.run_until_complete(task)
+           │    │     │                  └ <Task pending name='Task-1' coro=<Server.serve() running at C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api...
+           │    │     └ <function BaseEventLoop.run_until_complete at 0x00000182548CF7F0>
+           │    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+           └ <asyncio.runners.Runner object at 0x0000018254D71160>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 706, in run_until_complete
+    self.run_forever()
+    │    └ <function BaseEventLoop.run_forever at 0x00000182548CF740>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 677, in run_forever
+    self._run_once()
+    │    └ <function BaseEventLoop._run_once at 0x00000182548D1900>
+    └ <_WindowsSelectorEventLoop running=True closed=False debug=False>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\base_events.py", line 2046, in _run_once
+    handle._run()
+    │      └ <function Handle._run at 0x0000018252C99F30>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\AppData\Local\Python\pythoncore-3.14-64\Lib\asyncio\events.py", line 94, in _run
+    self._context.run(self._callback, *self._args)
+    │    │            │    │           │    └ <member '_args' of 'Handle' objects>
+    │    │            │    │           └ <Handle Task.task_wakeup()>
+    │    │            │    └ <member '_callback' of 'Handle' objects>
+    │    │            └ <Handle Task.task_wakeup()>
+    │    └ <member '_context' of 'Handle' objects>
+    └ <Handle Task.task_wakeup()>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\protocols\http\h11_impl.py", line 410, in run_asgi
+    result = await app(  # type: ignore[func-returns-value]
+                   └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\uvicorn\middleware\proxy_headers.py", line 60, in __call__
+    return await self.app(scope, receive, send)
+                 │    │   │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB55B0>>
+                 │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+                 │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+                 │    └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+                 └ <uvicorn.middleware.proxy_headers.ProxyHeadersMiddleware object at 0x0000018258A82A50>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\applications.py", line 1160, in __call__
+    await super().__call__(scope, receive, send)
+                           │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB55B0>>
+                           │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+                           └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\applications.py", line 107, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <bound method RequestResponseCycle.send of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB55B0>>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+          └ <fastapi.applications.FastAPI object at 0x0000018258953B60>
+> File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\errors.py", line 164, in __call__
+    await self.app(scope, receive, _send)
+          │    │   │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258AF0670>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <starlette.middleware.errors.ServerErrorMiddleware object at 0x0000018258A83620>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\middleware\exceptions.py", line 63, in __call__
+    await wrap_app_handling_exceptions(self.app, conn)(scope, receive, send)
+          │                            │    │    │     │      │        └ <function ServerErrorMiddleware.__call__.<locals>._send at 0x0000018258AF0670>
+          │                            │    │    │     │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │                            │    │    │     └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    │    └ <starlette.requests.Request object at 0x0000018258AC1E50>
+          │                            │    └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+          │                            └ <starlette.middleware.exceptions.ExceptionMiddleware object at 0x0000018258A834D0>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\middleware\asyncexitstack.py", line 18, in __call__
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+          └ <fastapi.middleware.asyncexitstack.AsyncExitStackMiddleware object at 0x0000018258A83380>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 716, in __call__
+    await self.middleware_stack(scope, receive, send)
+          │    │                │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │    │                │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │    │                └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <bound method Router.app of <fastapi.routing.APIRouter object at 0x00000182589FE250>>
+          └ <fastapi.routing.APIRouter object at 0x00000182589FE250>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 736, in app
+    await route.handle(scope, receive, send)
+          │     │      │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │     │      │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │     │      └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │     └ <function Route.handle at 0x0000018255F5C300>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\routing.py", line 290, in handle
+    await self.app(scope, receive, send)
+          │    │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │    │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │    │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │    └ <function request_response.<locals>.app at 0x0000018258A06AE0>
+          └ APIRoute(path='/v1/professor/detail/{id}', name='get_detailed_professor', methods=['GET'])
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 130, in app
+    await wrap_app_handling_exceptions(app, request)(scope, receive, send)
+          │                            │    │        │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7320>
+          │                            │    │        │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │                            │    │        └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          │                            │    └ <starlette.requests.Request object at 0x00000182588E2030>
+          │                            └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA75E0>
+          └ <function wrap_app_handling_exceptions at 0x0000018255F31590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 53, in wrapped_app
+    raise exc
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\starlette\_exception_handler.py", line 42, in wrapped_app
+    await app(scope, receive, sender)
+          │   │      │        └ <function wrap_app_handling_exceptions.<locals>.wrapped_app.<locals>.sender at 0x0000018258AA7480>
+          │   │      └ <bound method RequestResponseCycle.receive of <uvicorn.protocols.http.h11_impl.RequestResponseCycle object at 0x0000018258AB5...
+          │   └ {'type': 'http', 'asgi': {'version': '3.0', 'spec_version': '2.3'}, 'http_version': '1.1', 'server': ('127.0.0.1', 8000), 'cl...
+          └ <function request_response.<locals>.app.<locals>.app at 0x0000018258AA75E0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 116, in app
+    response = await f(request)
+                     │ └ <starlette.requests.Request object at 0x00000182588E2030>
+                     └ <function get_request_handler.<locals>.app at 0x0000018258A06A30>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 670, in app
+    raw_response = await run_endpoint_function(
+                         └ <function run_endpoint_function at 0x0000018255F61590>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\fastapi\routing.py", line 324, in run_endpoint_function
+    return await dependant.call(**values)
+                 │         │      └ {'session': <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AB5CD0>, 'id': 1, 'include_deleted': False}
+                 │         └ <function get_detailed_professor at 0x0000018258903060>
+                 └ Dependant(path_params=[ModelField(field_info=Path(PydanticUndefined), name='id', mode='validation', config=None)], query_para...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\api\v1\professor.py", line 41, in get_detailed_professor
+    return await people_service.get_person(
+                 │              └ <function get_person at 0x0000018258796560>
+                 └ <module 'backend.app.service.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\service\people.py", line 55, in get_person
+    person = await people_repository.get_person(
+                   │                 └ <function get_person at 0x0000018258796140>
+                   └ <module 'backend.app.repository.people' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backen...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\people.py", line 57, in get_person
+    return await base_repo.get_by_id(
+                 │         └ <function get_by_id at 0x0000018258795380>
+                 └ <module 'backend.app.repository.base' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\backend\...
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\backend\app\repository\base.py", line 30, in get_by_id
+    return (await session.execute(stmt)).scalar_one_or_none()
+                  │       │       └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+                  │       └ <function AsyncSession.execute at 0x0000018258147D70>
+                  └ <sqlalchemy.ext.asyncio.session.AsyncSession object at 0x0000018258AB5CD0>
+
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\ext\asyncio\session.py", line 651, in execute
+    result = await greenlet_spawn(
+                   └ <function greenlet_spawn at 0x0000018256152610>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\util\concurrency.py", line 199, in greenlet_spawn
+    result = context.switch(*args, **kwargs)
+             │       │       │       └ {'params': None, 'execution_options': immutabledict({'prebuffer_rows': True}), 'bind_arguments': None}
+             │       │       └ (<sqlalchemy.sql.selectable.Select object at 0x0000018258590390>,)
+             │       └ <method 'switch' of 'greenlet.greenlet' objects>
+             └ <_AsyncIoGreenlet object at 0x0000018258FFFFC0 (otid=0x00000182554B1040) dead>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2473, in execute
+    return self._execute_internal(
+           │    └ <function Session._execute_internal at 0x0000018257FDD430>
+           └ <sqlalchemy.orm.session.Session object at 0x0000018258AB48A0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\session.py", line 2363, in _execute_internal
+    compile_state_cls.orm_execute_statement(
+    │                 └ <classmethod(<function _AbstractORMCompileState.orm_execute_statement at 0x0000018257BFA820>)>
+    └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 320, in orm_execute_statement
+    result = conn.execute(
+             │    └ <function Connection.execute at 0x00000182578C8250>
+             └ <sqlalchemy.engine.base.Connection object at 0x0000018258A8FCE0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1463, in execute
+    return meth(
+           └ <bound method ClauseElement._execute_on_connection of <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 533, in _execute_on_connection
+    return connection._execute_clauseelement(
+           │          └ <function Connection._execute_clauseelement at 0x00000182578C8930>
+           └ <sqlalchemy.engine.base.Connection object at 0x0000018258A8FCE0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\engine\base.py", line 1674, in _execute_clauseelement
+    elem._compile_w_cache(
+    │    └ <function ClauseElement._compile_w_cache at 0x00000182575DA980>
+    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 733, in _compile_w_cache
+    compiled_sql = self._compiler(
+                   │    └ <function CompilerElement._compiler at 0x00000182575D8880>
+                   └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\elements.py", line 330, in _compiler
+    return dialect.statement_compiler(dialect, self, **kw)
+           │       │                  │        │       └ {'cache_key': CacheKey(key=(0, <class 'sqlalchemy.sql.selectable.Select'>, '_raw_columns', ((Table('professors', MetaData(), ...
+           │       │                  │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+           │       │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+           │       └ <class 'sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg'>
+           └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 1544, in __init__
+    Compiled.__init__(self, dialect, statement, **kwargs)
+    │        │        │     │        │            └ {'schema_translate_map': None}
+    │        │        │     │        └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+    │        │        │     └ <sqlalchemy.dialects.postgresql.asyncpg.PGDialect_asyncpg object at 0x00000182584917F0>
+    │        │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+    │        └ <function Compiled.__init__ at 0x000001825780C1A0>
+    └ <class 'sqlalchemy.sql.compiler.Compiled'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 937, in __init__
+    self.string = self.process(self.statement, **compile_kwargs)
+    │    │        │    │       │    │            └ immutabledict({})
+    │    │        │    │       │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+    │    │        │    │       └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+    │    │        │    └ <function Compiled.process at 0x000001825780C720>
+    │    │        └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+    │    └ ''
+    └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 973, in process
+    return obj._compiler_dispatch(self, **kwargs)
+           │   │                  │       └ {}
+           │   │                  └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+           │   └ <function Visitable._generate_compiler_dispatch.<locals>._compiler_dispatch at 0x0000018257722090>
+           └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\visitors.py", line 128, in _compiler_dispatch
+    return meth(self, **kw)  # type: ignore[no-any-return]  # noqa: E501
+           │    │       └ {}
+           │    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+           └ <bound method SQLCompiler.visit_select of <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AE...
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\compiler.py", line 5203, in visit_select
+    compile_state = select_stmt._compile_state_factory(
+                    │           └ <bound method CompileState.create_for_statement of <class 'sqlalchemy.sql.base.CompileState'>>
+                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\sql\base.py", line 936, in create_for_statement
+    return klass.create_for_statement(statement, compiler, **kw)
+           │     │                    │          │           └ {'asfrom': False, 'lateral': False, 'within_columns_clause': False}
+           │     │                    │          └ <sqlalchemy.dialects.postgresql.asyncpg.PGCompiler_asyncpg object at 0x0000018258AED950>
+           │     │                    └ <sqlalchemy.sql.selectable.Select object at 0x0000018258590390>
+           │     └ <classmethod(<function _ORMCompileState.create_for_statement at 0x0000018257BFAC40>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 465, in create_for_statement
+    return cls._create_orm_context(
+           │   └ <classmethod(<function _ORMSelectCompileState._create_orm_context at 0x0000018257C44510>)>
+           └ <class 'sqlalchemy.orm.context._ORMSelectCompileState'>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\context.py", line 1256, in _create_orm_context
+    opt.process_compile_state(self)
+    │   │                     └ <sqlalchemy.orm.context._ORMSelectCompileState object at 0x0000018258BF1FD0>
+    │   └ <function _AbstractLoad.process_compile_state at 0x0000018258014A90>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x00000182589C3140>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 919, in process_compile_state
+    self._process(
+    │    └ <function Load._process at 0x00000182580157A0>
+    └ <sqlalchemy.orm.strategy_options.Load object at 0x00000182589C3140>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1147, in _process
+    loader.process_compile_state(
+    │      └ <function _LoadElement.process_compile_state at 0x00000182580175E0>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1720, in process_compile_state
+    keys = self._prepare_for_compile_state(
+           │    └ <function _AttributeStrategyLoad._prepare_for_compile_state at 0x000001825801C5C0>
+           └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 2123, in _prepare_for_compile_state
+    self._raise_for_no_match(parent_loader, mapper_entities)
+    │    │                   │              └ [<sqlalchemy.orm.context._MapperEntity object at 0x0000018258AD1000>]
+    │    │                   └ <sqlalchemy.orm.strategy_options.Load object at 0x00000182589C3140>
+    │    └ <function _LoadElement._raise_for_no_match at 0x0000018258017270>
+    └ <sqlalchemy.orm.strategy_options._AttributeStrategyLoad object at 0x00000182589B7340>
+  File "C:\Users\Alex\Python_work\web-work\Study_and_practice\Student_api\.venv\Lib\site-packages\sqlalchemy\orm\strategy_options.py", line 1629, in _raise_for_no_match
+    raise sa_exc.ArgumentError(
+          │      └ <class 'sqlalchemy.exc.ArgumentError'>
+          └ <module 'sqlalchemy.exc' from 'C:\\Users\\Alex\\Python_work\\web-work\\Study_and_practice\\Student_api\\.venv\\Lib\\site-pack...
+
+sqlalchemy.exc.ArgumentError: Mapped class Student referenced in option joinedload(Student.group) does not apply to any of the root entities in this query, e.g. Professor. Please specify the full path from one of the root entities to the target attribute. 
